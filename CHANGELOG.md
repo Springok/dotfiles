@@ -1,5 +1,13 @@
 # ChangeLog
 
+## 2026-11-05
+### Added
+  - herdr stow package (`herdr/`) - `config.toml` + `navigate.sh`, stowed file-by-file since `~/.config/herdr` also holds runtime state
+  - vim-aware `ctrl+h/j/k/l` pane navigation in herdr (vim-tmux-navigator equivalent)
+     - herdr: `ctrl+hjkl` runs `navigate.sh`, which forwards the key to (n)vim/fzf or focuses the neighboring herdr pane
+     - nvim: at a split edge, `<c-hjkl>` hands off via `herdr pane focus`; outside herdr it falls back to vim-tmux-navigator
+     - tradeoff: in a plain shell, `ctrl+hjkl` no longer reach the shell (backspace, newline, kill-line, clear-screen)
+
 ## 2024-04-07
 ### Added
   - new nvim plugins - which-key / lazygit.nvim

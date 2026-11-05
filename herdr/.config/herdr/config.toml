@@ -1,0 +1,114 @@
+# herdr config — migrated from ~/.config/tmux/tmux.conf
+# Validate: herdr config check   Reload: herdr server reload-config (or prefix+R)
+onboarding = false
+
+[theme]
+# tmux: fabioluciano/tmux-tokyo-night
+name = "terminal"
+
+auto_switch = false
+[terminal]
+# tmux: split-window / new-window -c "#{pane_current_path}"
+new_cwd = "follow"
+# Always start panes with zsh (empty would fall back to $SHELL, then /bin/sh)
+default_shell = "/bin/zsh"
+
+[keys]
+# tmux: set -g prefix `
+# Press the prefix twice to send a literal ` (replaces tmux `bind "'" send-prefix`).
+prefix = "backtick"
+
+# tmux: bind R source-file ...
+# reload_config = "prefix+R"
+
+# tmux default d = detach (herdr default prefix+q would clash with tmux `q display-panes` muscle memory)
+detach = "prefix+d"
+
+# --- Tabs (tmux windows) ---
+# tmux: c new-window
+new_tab = "prefix+c"
+# tmux: space next-window (+ tmux default n)
+next_tab = ["prefix+space", "prefix+n"]
+# tmux: bspace / h previous-window (p was paste-buffer in tmux, so left unbound here)
+previous_tab = "prefix+backspace"
+# tmux base-index 1 -> prefix+1..9
+switch_tab = "prefix+1..9"
+# tmux defaults: , rename-window / & kill-window
+rename_tab = ["prefix+shift+t", "prefix+comma"]
+close_tab = ["prefix+shift+x", "prefix+ampersand"]
+
+# --- Panes ---
+# tmux: \ split-window -h (side by side) (+ tmux default %)
+split_vertical = ["prefix+backslash", "prefix+percent"]
+# tmux: - split-window -v (stacked) (+ tmux default ")
+split_horizontal = ["prefix+minus", "prefix+double_quote"]
+# tmux: m resize-pane -Z (+ tmux default z)
+zoom = ["prefix+m", "prefix+z"]
+# tmux: l last-pane
+# last_pane = "prefix+l"
+# tmux default x kill-pane
+close_pane = "prefix+x"
+# tmux: o / arrows select-pane. Plain ctrl+hjkl is vim-aware via [[keys.command]]
+# + navigate.sh at the end of this file; ctrl+alt+hjkl stay as direct fallbacks.
+# prefix+h/j/k/l focus panes vim-style (h=left, l=right).
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+down", "prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+up", "prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+right", "prefix+l", "ctrl+alt+l"]
+cycle_pane_next = ["prefix+o", "prefix+tab"]
+# herdr default prefix+o is taken by cycle_pane_next above
+open_notification_target = "prefix+shift+o"
+# tmux: -r H/J/K/L resize-pane -> herdr modal resize (then h/j/k/l or arrows, esc to exit)
+# resize_mode = "prefix+r"
+
+# --- Copy mode (vi keys built in: v select, y/enter copy, q/esc quit) ---
+# tmux: v copy-mode (+ tmux default [). PageUp has no herdr key name.
+copy_mode = ["prefix+v", "prefix+["]
+
+# --- Workspaces (tmux sessions) ---
+# tmux: C-j choose-tree (+ tmux default w)
+workspace_picker = ["prefix+w", "prefix+ctrl+j"]
+# tmux default $ rename-session
+rename_workspace = ["prefix+shift+w", "prefix+$"]
+
+# Navigate mode (prefix+w): j/k move between workspaces (arrows still work);
+# ctrl+j/ctrl+k move between panes up/down (only active while navigate mode is open).
+navigate_workspace_down = ["down", "j"]
+navigate_workspace_up = ["up", "k"]
+navigate_pane_down = "ctrl+j"
+navigate_pane_up = "ctrl+k"
+
+# vim-tmux-navigator equivalent: ctrl+hjkl focus herdr panes, but are forwarded
+# to (n)vim/fzf when they are the foreground process (see navigate.sh).
+# nvim side: lua/plugins/coding.lua hands off to `herdr pane focus` at its edges.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "~/.config/herdr/navigate.sh left"
+description = "navigate left (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "~/.config/herdr/navigate.sh down"
+description = "navigate down (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "~/.config/herdr/navigate.sh up"
+description = "navigate up (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "~/.config/herdr/navigate.sh right"
+description = "navigate right (vim-aware)"
+
+[ui]
+# tmux: copy-pipe-and-cancel "pbcopy" on mouse drag end
+copy_on_select = true
+
+[ui.toast]
+# tmux: monitor-activity on / visual-activity on
+delivery = "herdr"

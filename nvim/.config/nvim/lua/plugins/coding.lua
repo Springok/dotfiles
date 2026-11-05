@@ -64,13 +64,28 @@ return {
       "TmuxNavigateRight",
       "TmuxNavigatePrevious",
     },
-    keys = {
-      { "<c-h>",  "<cmd><C-U>TmuxNavigateLeft<cr>" },
-      { "<c-j>",  "<cmd><C-U>TmuxNavigateDown<cr>" },
-      { "<c-k>",  "<cmd><C-U>TmuxNavigateUp<cr>" },
-      { "<c-l>",  "<cmd><C-U>TmuxNavigateRight<cr>" },
-      { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
-    },
+    -- Inside herdr ($HERDR_PANE_ID set): move between nvim splits, and at an
+    -- nvim edge hand off to herdr's pane focus. Herdr forwards ctrl+hjkl to
+    -- nvim via ~/.config/herdr/navigate.sh. Outside herdr: plain tmux navigator.
+    keys = (function()
+      local function nav(wincmd, dir, tmux_cmd)
+        return function()
+          if not vim.env.HERDR_PANE_ID then return vim.cmd(tmux_cmd) end
+          local win = vim.api.nvim_get_current_win()
+          vim.cmd("wincmd " .. wincmd)
+          if vim.api.nvim_get_current_win() == win then
+            vim.system({ vim.env.HERDR_BIN_PATH or "herdr", "pane", "focus", "--current", "--direction", dir })
+          end
+        end
+      end
+      return {
+        { "<c-h>", nav("h", "left", "TmuxNavigateLeft"), desc = "Navigate left (nvim/herdr/tmux)" },
+        { "<c-j>", nav("j", "down", "TmuxNavigateDown"), desc = "Navigate down (nvim/herdr/tmux)" },
+        { "<c-k>", nav("k", "up", "TmuxNavigateUp"), desc = "Navigate up (nvim/herdr/tmux)" },
+        { "<c-l>", nav("l", "right", "TmuxNavigateRight"), desc = "Navigate right (nvim/herdr/tmux)" },
+        { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+      }
+    end)(),
   },
 
   -- Git
@@ -181,7 +196,7 @@ return {
   -- Navigation
   {
     "tpope/vim-projectionist",
-    ft = "clojure"
+    ft = {"clojure", "go"}
   },
   "tpope/vim-unimpaired",
   {
