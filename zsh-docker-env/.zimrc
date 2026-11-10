@@ -38,7 +38,8 @@ zmodule zsh-users/zsh-history-substring-search
 # }}} End configuration added by Zim install
 #
 
-zmodule ssh
+# ssh: no zim ssh module - it spawns a private agent per shell and prompts for
+# passphrases; .zshenv points SSH_AUTH_SOCK at the macOS agent instead
 zmodule asdf
 zmodule fzf
 zmodule exa

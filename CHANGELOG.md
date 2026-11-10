@@ -2,6 +2,10 @@
 
 ## 2026-11-10
 ### Fixed
+  - container zsh asked for ssh key passphrases on every herdr start: restored panes raced the OrbStack agent socket, so the zim `ssh` module spawned an empty `ssh-agent` per pane and ran `ssh-add`
+     - drop `zmodule ssh` from `zsh-docker-env/.zimrc`
+     - `zsh-docker-env/.zshenv` pins `SSH_AUTH_SOCK` to the forwarded macOS agent (`/run/host-services/ssh-auth.sock`)
+     - `ssh-add` of passphrase-less keys: fix `2&>` (passed a stray `2` arg) and close stdin so it never prompts
   - nvim `<c-hjkl>` never handed off to herdr panes: lazy.nvim installs `keys` maps before sourcing vim-tmux-navigator, whose default maps then overwrote them; set `g:tmux_navigator_no_mappings` in `init`
   - nvim `<c-\>` mapping: drop stray `<C-U>` inside `<cmd>`
 
