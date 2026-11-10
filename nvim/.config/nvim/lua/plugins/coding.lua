@@ -64,6 +64,9 @@ return {
       "TmuxNavigateRight",
       "TmuxNavigatePrevious",
     },
+    -- lazy.nvim sets the `keys` mappings below *before* sourcing the plugin, so
+    -- without this the plugin's default <C-hjkl> maps clobber the herdr-aware ones.
+    init = function() vim.g.tmux_navigator_no_mappings = 1 end,
     -- Inside herdr ($HERDR_PANE_ID set): move between nvim splits, and at an
     -- nvim edge hand off to herdr's pane focus. Herdr forwards ctrl+hjkl to
     -- nvim via ~/.config/herdr/navigate.sh. Outside herdr: plain tmux navigator.
@@ -83,7 +86,7 @@ return {
         { "<c-j>", nav("j", "down", "TmuxNavigateDown"), desc = "Navigate down (nvim/herdr/tmux)" },
         { "<c-k>", nav("k", "up", "TmuxNavigateUp"), desc = "Navigate up (nvim/herdr/tmux)" },
         { "<c-l>", nav("l", "right", "TmuxNavigateRight"), desc = "Navigate right (nvim/herdr/tmux)" },
-        { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+        { "<c-\\>", "<cmd>TmuxNavigatePrevious<cr>" },
       }
     end)(),
   },

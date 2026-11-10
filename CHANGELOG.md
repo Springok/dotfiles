@@ -1,5 +1,10 @@
 # ChangeLog
 
+## 2026-11-10
+### Fixed
+  - nvim `<c-hjkl>` never handed off to herdr panes: lazy.nvim installs `keys` maps before sourcing vim-tmux-navigator, whose default maps then overwrote them; set `g:tmux_navigator_no_mappings` in `init`
+  - nvim `<c-\>` mapping: drop stray `<C-U>` inside `<cmd>`
+
 ## 2026-11-05
 ### Added
   - herdr stow package (`herdr/`) - `config.toml` + `navigate.sh`, stowed file-by-file since `~/.config/herdr` also holds runtime state
