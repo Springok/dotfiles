@@ -38,7 +38,8 @@ zmodule zsh-users/zsh-history-substring-search
 # }}} End configuration added by Zim install
 #
 
-zmodule ssh
+# ssh: no zim ssh module - it prompts for passphrases at shell startup;
+# launchd provides the agent and ssh adds keys on first use (AddKeysToAgent)
 zmodule asdf
 zmodule fzf
 zmodule exa
