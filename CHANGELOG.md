@@ -1,5 +1,12 @@
 # ChangeLog
 
+## 2026-12-02
+### Added
+  - herdr workspace / agent shortcuts (tmux-flavoured)
+     - workspaces: `prefix+f` goto picker, `prefix+C` new, `prefix+(`/`)` prev/next, `prefix+shift+1..9` switch
+     - agents: `prefix+a`/`A` next/prev, `ctrl+alt+1..9` focus agent row
+     - `prefix+;` last pane, `prefix+L` lazygit popup
+
 ## 2026-11-10
 ### Fixed
   - container zsh asked for ssh key passphrases on every herdr start: restored panes raced the OrbStack agent socket, so the zim `ssh` module spawned an empty `ssh-agent` per pane and ran `ssh-add`

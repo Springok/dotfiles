@@ -44,8 +44,8 @@ split_vertical = ["prefix+backslash", "prefix+percent"]
 split_horizontal = ["prefix+minus", "prefix+double_quote"]
 # tmux: m resize-pane -Z (+ tmux default z)
 zoom = ["prefix+m", "prefix+z"]
-# tmux: l last-pane
-# last_pane = "prefix+l"
+# tmux: l last-pane -> prefix+l now focuses right, so use tmux default ;
+last_pane = "prefix+semicolon"
 # tmux default x kill-pane
 close_pane = "prefix+x"
 # tmux: o / arrows select-pane. Plain ctrl+hjkl is vim-aware via [[keys.command]]
@@ -70,6 +70,20 @@ copy_mode = ["prefix+v", "prefix+["]
 workspace_picker = ["prefix+w", "prefix+ctrl+j"]
 # tmux default $ rename-session
 rename_workspace = ["prefix+shift+w", "prefix+$"]
+# tmux f find-window -> goto picker (every agent/terminal; b/w/i/d filter by agent state)
+goto = ["prefix+g", "prefix+f"]
+# tmux new-session
+new_workspace = ["prefix+shift+n", "prefix+shift+c"]
+# tmux defaults ( / ) switch-client -p / -n
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+switch_workspace = "prefix+shift+1..9"
+
+# --- Agents (no tmux equivalent) ---
+next_agent = "prefix+a"
+previous_agent = "prefix+shift+a"
+# jump straight to sidebar agent row N
+focus_agent = "ctrl+alt+1..9"
 
 # Navigate mode (prefix+w): j/k move between workspaces (arrows still work);
 # ctrl+j/ctrl+k move between panes up/down (only active while navigate mode is open).
@@ -104,6 +118,15 @@ key = "ctrl+l"
 type = "shell"
 command = "~/.config/herdr/navigate.sh right"
 description = "navigate right (vim-aware)"
+
+# tmux display-popup equivalent
+[[keys.command]]
+key = "prefix+shift+l"
+type = "popup"
+command = "lazygit"
+width = "90%"
+height = "90%"
+description = "lazygit popup"
 
 [ui]
 # tmux: copy-pipe-and-cancel "pbcopy" on mouse drag end
