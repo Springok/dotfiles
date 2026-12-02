@@ -6,6 +6,8 @@
      - workspaces: `prefix+f` goto picker, `prefix+C` new, `prefix+(`/`)` prev/next, `prefix+shift+1..9` switch
      - agents: `prefix+a`/`A` next/prev, `ctrl+alt+1..9` focus agent row
      - `prefix+;` last pane, `prefix+L` lazygit popup
+### Fixed
+  - herdr was running a near-default, unlinked `~/.config/herdr/config.toml` (stow symlink had been replaced); re-stowed `herdr/` and added it to `install/mac_os.zsh` (pre-creates `~/.config/herdr` so stow links file-by-file)
 
 ## 2026-11-10
 ### Fixed

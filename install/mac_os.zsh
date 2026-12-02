@@ -8,7 +8,7 @@ brew install jq yq
 
 echo 'Setup Development Perferences (Nvim, Zim...)...'
 
-folders=("git" "tig" "nvim" "pry" "tmux" "tmuxinator" "ctags" "zim" "clojure" "ruby" "lazygit" "bat")
+folders=("git" "tig" "nvim" "pry" "tmux" "tmuxinator" "ctags" "zim" "clojure" "ruby" "lazygit" "bat" "herdr")
 
 for folder in "${folders[@]}"; do
   mkdir -p $HOME/.config/"$folder"
@@ -19,6 +19,7 @@ cp ./git/.config/git/user_config.sample ~/.config/git/user_config
 
 stow --verbose asdf \
   git \
+  herdr \
   nvim \
   ruby \
   tmux \
