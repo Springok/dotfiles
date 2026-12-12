@@ -1,5 +1,10 @@
 # ChangeLog
 
+## 2026-12-10
+### Added
+  - rex stow package (`rex/`) - `init.lua` migrated from tmux + herdr (+ iTerm2 globals), stowed file-by-file like herdr; added to `install/mac_os.zsh`
+     - prefix `` ` ``; herdr wins where it overlaps tmux; `` `>r `` enters a resize repeat mode
+
 ## 2026-12-02
 ### Added
   - herdr workspace / agent shortcuts (tmux-flavoured)
