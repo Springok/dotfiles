@@ -73,7 +73,7 @@ source ${ZIM_HOME}/init.zsh
 [ -f ~/.ssh/abagile-dev.pem ] && ssh-add ~/.ssh/abagile-dev.pem &>/dev/null </dev/null
 [ -f ~/.ssh/id_pair ] && ssh-add ~/.ssh/id_pair &>/dev/null </dev/null
 
-if [[ ! -d /root/.config/tmux/plugins/tpm ]]; then
+if (( $+commands[tmux] )) && [[ ! -d /root/.config/tmux/plugins/tpm ]]; then
   echo 'Setup Tmux Plugin Manager(TMP)...'
   git clone https://github.com/tmux-plugins/tpm /root/.config/tmux/plugins/tpm
   tmux source /root/.config/tmux/tmux.conf
