@@ -73,11 +73,17 @@ return {
     keys = (function()
       local function nav(wincmd, dir, tmux_cmd)
         return function()
-          if not vim.env.HERDR_PANE_ID then return vim.cmd(tmux_cmd) end
+          local in_herdr, in_rex = vim.env.HERDR_PANE_ID, vim.env.REX_BLOCK
+          if not (in_herdr or in_rex) then return vim.cmd(tmux_cmd) end
           local win = vim.api.nvim_get_current_win()
           vim.cmd("wincmd " .. wincmd)
           if vim.api.nvim_get_current_win() == win then
-            vim.system({ vim.env.HERDR_BIN_PATH or "herdr", "pane", "focus", "--current", "--direction", dir })
+            if in_herdr then
+              vim.system({ vim.env.HERDR_BIN_PATH or "herdr", "pane", "focus", "--current", "--direction", dir })
+            else
+              local rex = vim.env.REX_BIN_DIR and (vim.env.REX_BIN_DIR .. "/rex") or "rex"
+              vim.system({ rex, "focus", dir })
+            end
           end
         end
       end
